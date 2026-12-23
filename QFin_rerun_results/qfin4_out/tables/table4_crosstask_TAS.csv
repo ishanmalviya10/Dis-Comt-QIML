@@ -1,0 +1,6 @@
+Algorithm,T1_Trend,T2_Regime,T3_Allocation,T4_Risk
+QSVM,1.0,1.0,0.0,0.0
+QAOA,0.9901,0.1642,0.4341,1.0
+QA,0.9157,0.1965,1.0,0.3477
+QMC,0.0,0.0,0.201,0.5093
+AlignmentMargin,0.0099,-0.8358,0.5659,-0.4907

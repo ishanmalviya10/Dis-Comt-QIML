@@ -1,0 +1,7 @@
+Task,Native,Against,MeanDiff,p_value,Significant_5pct,holm_threshold,Survives_Holm
+T3_Allocation,QA,QSVM,0.1777,0.0,True,0.008333333333333333,True
+T1_Trend,QSVM,QMC,0.13729,0.0,True,0.01,True
+T3_Allocation,QA,QAOA,0.10057,0.01,True,0.0125,True
+T3_Allocation,QA,QMC,0.14199,0.015,True,0.016666666666666666,True
+T1_Trend,QSVM,QA,0.01157,0.057,False,0.025,False
+T1_Trend,QSVM,QAOA,0.00136,0.59,False,0.05,False

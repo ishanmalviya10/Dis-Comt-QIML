@@ -1,0 +1,77 @@
+Install complete. Now: Runtime > Restart session, then run CELL 1 onward.
+Config saved. Seed = 20260728
+  ^HSI: 6524 rows, 2000-01-03 -> 2026-06-29
+  0005.HK: ok (6601 obs)
+  0700.HK: ok (5439 obs)
+  1299.HK: ok (3856 obs)
+  0939.HK: ok (5094 obs)
+  3988.HK: ok (4950 obs)
+  2318.HK: ok (5433 obs)
+  3690.HK: ok (1908 obs)
+  1810.HK: ok (1961 obs)
+  0941.HK: ok (6600 obs)
+  0883.HK: ok (5504 obs)
+  0388.HK: ok (6475 obs)
+  0016.HK: ok (6600 obs)
+  1113.HK: ok (2726 obs)
+  0002.HK: ok (6600 obs)
+  0011.HK: FAILED (no data)
+Constituent panel: 5422 days x 8 assets
+Feature matrix: (6524, 42) -> expected 42 columns
+h= 3  class balance: {1.0: 0.364, 2.0: 0.33, 0.0: 0.306}
+h= 5  class balance: {1.0: 0.358, 2.0: 0.336, 0.0: 0.306}
+h=10  class balance: {1.0: 0.366, 2.0: 0.335, 0.0: 0.299}
+Part 1 loaded. Pillars P1-P4 defined. Continue with Part 2.
+{3: (6322, 42), 5: (6320, 42), 10: (6315, 42)}
+Regime state matrix V: (310, 2)
+Allocation folds: 74
+T4 calibration: S0=23027  mu=0.0109  sigma=0.2351
+Panel : 3852 days x 11 assets, 2010-10-29 -> 2026-06-29
+Assets: ['0005.HK', '0700.HK', '1299.HK', '0939.HK', '3988.HK', '2318.HK', '0941.HK', '0883.HK', '0388.HK', '0016.HK', '0002.HK']
+Cardinality kappa = 6 of 11  <- now binding
+Allocation folds: 49
+Qiskit verification skipped: No module named 'qiskit'
+
+PROJECTED CELL 12 RUNTIME AFTER PATCH (Colab, single core)
+  cell            before      after
+  QSVM  x T1      90 s        90 s      (never the problem)
+  QAOA  x T1    1271 s        30 s      <- measured 1271 s in your run
+  QA    x T1     ~250 s       40 s
+  QMC   x T1      ~60 s       60 s
+  QSVM  x T2       <5 s        <5 s
+  QAOA  x T2    ~2100 s      300 s      <- you had not reached this yet
+  QA    x T2     ~260 s      110 s
+  QMC   x T2       <5 s        <5 s
+  T3 column      ~930 s      140 s
+  T4 column      ~180 s      180 s
+  ---------------------------------
+  TOTAL          ~85 min    ~16 min
+Re-run CELL 12 now.
+
+ALSO SET BEFORE RE-RUNNING CELL 17 (Table 6):
+  it re-runs the whole T1 column at h = 3, 5, 10. That is now cheap, so leave it.
+
+CELL 11C applied:
+  FIX 1  Kupiec log-space      -> T4 column will no longer be NaN
+  FIX 2  T4 primary            -> -mean|VaR error| (larger = better)
+  FIX 3  T2 primary='silhouette', alt='ari' -> both matrices exported
+  FIX 4  FOLD_SCORES populated -> bootstrap in CELL 16 now runs
+T4 split : calibrate 4390 obs | embargo 252 | evaluate 1630 held-out obs
+           mu_cal=+0.0273 sig_cal=0.2352 S0_cal=28481
+CELL 11D applied: FIX 5  T4 leak closed (70/30 temporal split)
+QAOA 0 0.8301
+QSVM 0 0.7529
+RQMC 0 0.7886
+QAOA 1 0.6689
+QSVM 1 0.8067
+RQMC 1 0.7824
+QAOA 2 0.7017
+QSVM 2 0.7708
+RQMC 2 0.8713
+QAOA 3 0.7071
+QSVM 3 0.7435
+RQMC 3 0.7853
+QAOA 4 0.6748
+QSVM 4 0.7567
+RQMC 4 0.8956
+done other_seeds

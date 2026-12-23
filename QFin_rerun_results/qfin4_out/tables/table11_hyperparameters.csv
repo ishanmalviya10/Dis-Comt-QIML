@@ -1,0 +1,45 @@
+Parameter,Value
+index_ticker,^HSI
+start,2000-01-03
+end,2026-06-30
+constituents,"['0005.HK', '0700.HK', '1299.HK', '0939.HK', '3988.HK', '2318.HK', '3690.HK', '1810.HK', '0941.HK', '0883.HK', '0388.HK', '0016.HK', '1113.HK', '0002.HK', '0011.HK']"
+horizons,"[3, 5, 10]"
+label_band_k,0.5
+qsvm_D,256
+qsvm_C,1.0
+qsvm_gamma,0.05
+n_regimes,3
+regime_window,21
+qaoa_block,5
+qaoa_p,3
+qaoa_shots,2048
+qaoa_maxiter,80
+lam_onehot,8.0
+lam_smooth,2.0
+cardinality,6
+bits_per_w,3
+w_min,0.02
+w_max,0.2
+risk_aversion,1.0
+sqa_replicas,10
+sqa_sweeps,600
+sqa_gamma0,3.0
+sqa_gammaT,0.05
+sqa_T,0.05
+lookback_days,756
+hold_days,63
+tcost_bps,10.0
+rf_annual,0.03
+mc_paths,5000
+mc_horizon,252
+alphas,"[0.95, 0.99]"
+student_nu,5
+test_window,252
+step,63
+embargo,5
+n_bootstrap,1000
+block_len,21
+qaoa_restarts,1
+qaoa_shortlist,12
+t2_primary,silhouette
+t2_alt,ari
